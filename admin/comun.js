@@ -3,6 +3,8 @@ import { createClient } from '../vendor/supabase.mjs';
 
 export const RAIZ = new URL('../', import.meta.url).href;            // raíz de la web (las fotos viejas son relativas)
 export const cfg = await (await fetch(RAIZ + 'supabase.json', { cache: 'no-store' })).json();
+// Llegada desde el mail de invitación o de "olvidé mi contraseña": se lee antes de que supabase-js limpie la URL.
+export const llegada = (/[#&]type=(invite|recovery)/.exec(location.hash) || [])[1] || '';
 export const sb = cfg.url ? createClient(cfg.url, cfg.anon, { auth: { persistSession: true, storageKey: 'kaiser-panel' } }) : null;
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>

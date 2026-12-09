@@ -1,6 +1,6 @@
 // Panel Kaiser 3D: login con contraseña + código del celular (2 pasos) y menú de pestañas.
 // Cada pestaña es un módulo en tabs/<id>.js con `export async function render(el)`.
-import { sb, aviso } from './comun.js';
+import { sb, aviso, llegada } from './comun.js';
 import { dosPasos, vigilarInactividad } from './seguridad.js';
 
 const PESTANAS = [['resumen', '📊', 'Resumen'], ['pedidos', '🧾', 'Pedidos'], ['productos', '🏷️', 'Productos'], ['stock', '📦', 'Stock'],
@@ -11,7 +11,9 @@ async function mostrar() {
   if (!sb) { $('v-sin-config').hidden = false; return; }
   const { data: { session } } = await sb.auth.getSession();
   // La base rechaza cualquier cambio sin el código de 6 números (aal2): el panel ni se muestra antes.
-  const ok = !!session && await dosPasos(sb);
+  let ok = !!session && await dosPasos(sb);
+  if (ok && llegada && !claveLista) { $('v-login').hidden = true; $('v-clave').hidden = false; return; }   // primera vez o recuperación
+  $('v-clave').hidden = true;
   $('v-login').hidden = ok;
   $('v-app').hidden = !ok;
   if (ok) { vigilarInactividad(sb, 30, () => { location.hash = ''; mostrar(); }); ir(); }
@@ -37,6 +39,29 @@ async function ir() {
 window.addEventListener('hashchange', ir);
 $('b-menu').onclick = () => $('menu').classList.toggle('abierto');
 $('b-salir').onclick = async () => { await sb.auth.signOut(); location.hash = ''; mostrar(); };
+
+// Elegir contraseña (después de validar el código del celular)
+let claveLista = false;
+$('f-clave').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, err = $('err-clave');
+  if (f.clave1.value.length < 10) { err.textContent = 'Usá al menos 10 caracteres.'; err.hidden = false; return; }
+  if (f.clave1.value !== f.clave2.value) { err.textContent = 'Las dos contraseñas no coinciden.'; err.hidden = false; return; }
+  const b = f.querySelector('button'); b.disabled = true;
+  const { error } = await sb.auth.updateUser({ password: f.clave1.value });
+  b.disabled = false;
+  if (error) { err.textContent = 'No se pudo guardar. Probá con otra contraseña más larga.'; err.hidden = false; return; }
+  f.reset(); err.hidden = true; claveLista = true; aviso('Contraseña guardada ✓'); mostrar();
+});
+
+// Olvidé mi contraseña: manda un mail con un link para elegir una nueva
+$('b-olvide').onclick = async () => {
+  const email = $('f-login').email.value.trim();
+  if (!email) { $('err-login').textContent = 'Escribí tu email y tocá de nuevo "Olvidé mi contraseña".'; $('err-login').hidden = false; return; }
+  await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  $('err-login').hidden = true;
+  aviso('Si ese email tiene acceso, te llegó un mail para elegir una contraseña nueva.');
+};
 
 let intentos = 0;
 $('f-login').addEventListener('submit', async (e) => {

@@ -38,5 +38,15 @@ function avisoTienda(texto) {
   if (!t) { t = document.createElement("div"); t.id = "aviso-tienda"; t.className = "aviso-tienda"; t.setAttribute("role", "status"); document.body.appendChild(t); }
   t.replaceChildren(document.createTextNode(texto + " "));
   const ir = document.createElement("a"); ir.href = "carrito.html"; ir.textContent = "Ver carrito →"; t.appendChild(ir);
-  t.classList.add("visible"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("visible"), 3500);
+  t.classList.add("visible"); t._resta = 3500; avisoCorrer(t);
+  if (!t._listo) {                                   // el tiempo se pausa con el mouse encima o con la pestaña oculta
+    t._listo = true;
+    t.addEventListener("mouseenter", () => avisoPausa(t)); t.addEventListener("mouseleave", () => avisoCorrer(t));
+    document.addEventListener("visibilitychange", () => document.hidden ? avisoPausa(t) : avisoCorrer(t));
+  }
 }
+function avisoCorrer(t) {
+  if (!t.classList.contains("visible") || t.matches(":hover") || document.hidden) return;
+  clearTimeout(t._t); t._desde = Date.now(); t._t = setTimeout(() => t.classList.remove("visible"), t._resta);
+}
+function avisoPausa(t) { if (!t._t) return; clearTimeout(t._t); t._t = 0; t._resta = Math.max(800, t._resta - (Date.now() - t._desde)); }

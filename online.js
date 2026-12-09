@@ -20,7 +20,7 @@ async function datosOnline() {
     const grupos = gs.map((g) => ({ id: String(g.id), nombre: g.nombre,
       opciones: (g.opciones || []).sort((a, b) => a.orden - b.orden || a.id - b.id).map((o) => ({ id: String(o.id), nombre: o.nombre, slug: o.slug })) }));
     const productos = ps.map((p) => ({
-      id: p.slug, nombre: p.nombre, desc: p.descripcion, material: p.material, tiempo: p.tiempo, cm: p.medida,
+      id: p.slug, nombre: p.nombre, desc: p.descripcion, material: p.material, cm: p.medida,
       fotos: (p.fotos || []).map(url), tamanos: (p.tamanos || []).map((t) => [t.nombre, Number(t.precio) || 0]),
       stock: p.stock > 0 ? "listo" : p.se_imprime_a_pedido ? "pedido" : "agotado",
       ops: (p.producto_opciones || []).map((x) => String(x.opcion_id)), destacado: p.destacado, ordenDest: p.orden_destacado,

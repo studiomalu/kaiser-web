@@ -54,15 +54,14 @@ function pintar(el) {
 
 function editar(p, el) {
   const nuevo = !p;
-  p = p ? structuredClone(p) : { nombre: '', descripcion: '', material: 'PLA', tiempo: '', medida: '', fotos: [], colores: [], tamanos: [{ nombre: '', precio: 0 }], stock: 0, stock_minimo: 1, se_imprime_a_pedido: true, visible: true, destacado: false, producto_opciones: [] };
+  p = p ? structuredClone(p) : { nombre: '', descripcion: '', material: 'PLA', medida: '', fotos: [], colores: [], tamanos: [{ nombre: '', precio: 0 }], stock: 0, stock_minimo: 1, se_imprime_a_pedido: true, visible: true, destacado: false, producto_opciones: [] };
   const elegidas = new Set(p.producto_opciones.map((x) => x.opcion_id));
   const quitadas = [];
   const d = modal(nuevo ? 'Nuevo producto' : 'Editar producto', `<form id="f-prod" novalidate>
     <label>Nombre<input name="nombre" maxlength="80" required value="${esc(p.nombre)}"></label>
     <label>Descripción<textarea name="descripcion" rows="3" maxlength="600">${esc(p.descripcion)}</textarea></label>
-    <div class="grid3"><label>Material<input name="material" maxlength="80" value="${esc(p.material)}"></label>
-      <label>Medida<input name="medida" maxlength="30" placeholder="Ej: 15 cm" value="${esc(p.medida)}"></label>
-      <label>Tiempo de impresión<input name="tiempo" maxlength="40" placeholder="Ej: 6 horas" value="${esc(p.tiempo)}"></label></div>
+    <div class="grid2"><label>Material<input name="material" maxlength="80" value="${esc(p.material)}"></label>
+      <label>Medida<input name="medida" maxlength="30" placeholder="Ej: 15 cm" value="${esc(p.medida)}"></label></div>
 
     <div class="seccion-form"><h3>Fotos</h3><p class="muted chico">La primera es la portada. Se guardan cuadradas (1:1).</p>
       <div class="fotos-ed" id="fotos"></div>
@@ -169,7 +168,7 @@ function editar(p, el) {
     const colores = p.colores.map((c) => ({ nombre: c.nombre.trim(), hex: c.hex, fotos: c.fotos || [] })).filter((c) => c.nombre);
     if (new Set(colores.map((c) => c.nombre.toLowerCase())).size !== colores.length) { err.textContent = 'Hay dos colores con el mismo nombre.'; err.hidden = false; return; }
     const fila = {
-      nombre, descripcion: f.descripcion.value.trim(), material: f.material.value.trim(), medida: f.medida.value.trim(), tiempo: f.tiempo.value.trim(),
+      nombre, descripcion: f.descripcion.value.trim(), material: f.material.value.trim(), medida: f.medida.value.trim(),
       fotos: p.fotos, tamanos, colores, stock_minimo: Math.max(0, Math.round(num(f.stock_minimo.value))),
       se_imprime_a_pedido: f.se_imprime_a_pedido.checked, visible: f.visible.checked, destacado: f.destacado.checked,
     };

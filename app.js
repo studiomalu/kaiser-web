@@ -184,7 +184,7 @@ function abrirFicha(p) {
   if (color) { nombreColor.textContent = "Color: " + color.nombre; info.appendChild(nombreColor); }
   info.appendChild(el("p", "ficha-desc", p.desc));
   const tabla = el("dl", "ficha-tabla");
-  [["Categoría", nombresCat(p).join(", ")], ["Material", p.material], ["Medida", p.cm], ["Tiempo de impresión", p.tiempo],
+  [["Categoría", nombresCat(p).join(", ")], ["Material", p.material], ["Medida", p.cm],
    ["Entrega", p.stock === "listo" ? "En el día o envío" : p.stock === "pedido" ? "3 a 7 días hábiles" : "Consultá cuándo vuelve"]].filter(([, v]) => v)
     .forEach(([k, v]) => { tabla.appendChild(el("dt", null, k)); tabla.appendChild(el("dd", null, v)); });
   info.appendChild(tabla);

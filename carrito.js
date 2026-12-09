@@ -26,7 +26,7 @@ const Carrito = (() => {
   const nav = document.querySelector(".nav"); if (!nav) return;
   const a = document.createElement("a"); a.className = "btn-carrito"; a.href = "carrito.html"; a.setAttribute("aria-label", "Ver carrito");
   a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h11l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><b class="carrito-n"></b>';
-  const wa = nav.querySelector(".btn-wa"); wa ? nav.insertBefore(a, wa) : nav.appendChild(a);
+  nav.appendChild(a);                                              // arriba a la derecha, al final del menú
   const n = a.querySelector(".carrito-n");
   const pintar = () => { const c = Carrito.cantidad(); n.textContent = c ? String(c) : ""; n.hidden = !c; a.setAttribute("aria-label", c ? `Ver carrito (${c})` : "Ver carrito"); };
   document.addEventListener("carrito", pintar); window.addEventListener("storage", pintar); pintar();

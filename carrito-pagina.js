@@ -47,18 +47,19 @@ function iniciar() {
     }));
     const sub = Carrito.total(), env = envio();
     $("#envio-datos").hidden = f.entrega.value !== "envio";
-    const z = zonaDe(f.cp.value), cot = $("#cotiza");
-    if (f.entrega.value === "envio") {
-      if (!f.cp.value.trim()) { cot.textContent = "Escribí tu código postal para ver cuánto sale."; cot.className = "cotiza"; }
-      else if (z) { cot.textContent = `${z.nombre}: ${plata(z.precio)} · llega ${z.demora}.`; cot.className = "cotiza ok"; }
-      else { cot.textContent = "Todavía no hacemos envíos a ese código postal. Elegí retiro o “lo acordamos con el vendedor”."; cot.className = "cotiza mal"; }
-    }
-    $("#precio-envio").textContent = z && f.entrega.value === "envio" ? plata(z.precio) : "Según CP";
+    const z = zonaDe(f.cp.value), cot = $("#cotiza"), cp = f.cp.value.replace(/\D/g, "");
+    if (cp.length < 4) { cot.textContent = "Escribilo y te decimos cuánto sale el envío y en cuántos días llega."; cot.className = "cotiza"; }
+    else if (z) { cot.innerHTML = ""; cot.append("Envío a ", el("b", null, z.nombre), `: ${plata(z.precio)} · demora: ${z.demora.toLowerCase()}.`); cot.className = "cotiza ok"; }
+    else { cot.textContent = "Todavía no enviamos a ese código postal. Podés retirarlo o acordarlo con el vendedor."; cot.className = "cotiza mal"; }
+    $("#op-envio").classList.toggle("apagada", cp.length === 4 && !z);
+    $("#txt-envio").textContent = z ? `${z.detalle.includes("Correo") ? "Correo Argentino" : "Mensajería"} · ${z.demora}` : "Poné tu código postal";
+    $("#precio-envio").textContent = z ? plata(z.precio) : "—";
     $("#r-sub").textContent = plata(sub);
     $("#r-env").textContent = f.entrega.value === "retiro" ? "Gratis" : f.entrega.value === "acordar" ? "A convenir" : env == null ? "—" : plata(env);
     $("#r-total").textContent = plata(sub + (env || 0));
   };
   document.addEventListener("carrito", pintar);
+  f.cp.addEventListener("input", () => { if (zonaDe(f.cp.value) && f.entrega.value === "retiro") f.entrega.value = "envio"; });
   f.addEventListener("input", pintar); f.addEventListener("change", pintar);
   pintar();
 

@@ -207,12 +207,12 @@
 
 /* ================= TIENDA ================= */
 /* botón del carrito en el menú */
-.btn-carrito { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: auto; margin-right: 10px; color: var(--texto); border: 3px solid var(--lavanda); background: var(--fondo) }
+.btn-carrito { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: -6px; flex: none; color: var(--texto); border: 3px solid var(--lavanda); background: var(--fondo) }
 .btn-carrito svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round }
 .btn-carrito:hover { background: var(--panel) }
 .carrito-n { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 22px; padding: 0 5px; display: grid; place-items: center; background: var(--lima); color: var(--fondo); font: 800 12px/1 Mono, monospace; border: 2px solid var(--fondo) }
 .nav-ml { color: var(--lima) !important }
-@media (max-width: 900px) { .btn-carrito { margin-right: 8px; width: 42px; height: 42px } }
+@media (max-width: 900px) { .btn-carrito { margin-left: -10px; width: 42px; height: 42px } }
 
 /* aviso al agregar */
 .aviso-tienda { position: fixed; left: 50%; bottom: 90px; translate: -50% 20px; z-index: 80; background: var(--lima); color: var(--fondo); font-weight: 800; padding: 13px 18px; border: 3px solid var(--fondo); box-shadow: 4px 4px 0 var(--fondo); opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; max-width: calc(100vw - 32px) }
@@ -284,3 +284,22 @@
 .gracias .g-caja { max-width: 560px; margin: 22px auto 0; background: var(--panel); border: 3px solid var(--borde); padding: 18px; text-align: left }
 .g-estado { font: 800 18px Mono, monospace; color: var(--lima); margin-top: 0 }
 .g-total { font-weight: 800; font-size: 18px }
+
+/* pie: Mercado Libre del mismo tamaño que las redes, y firma con el logo de Studio malu */
+.kaiser .red-ml { background: #ffe600; border-color: var(--fondo); color: var(--fondo) }
+.kaiser .red-ml[hidden] { display: none }
+.kaiser .z-final { align-items: center }
+.hecho-por { display: inline-flex; align-items: center; gap: 10px; color: var(--lavanda); text-decoration: none; padding: 6px 10px; margin: -6px -10px; border-radius: 8px; transition: background .15s }
+.hecho-por img { height: 22px; width: auto; display: block }
+.hecho-por:hover { background: #ffffff14 }
+.hecho-por:focus-visible { outline: 2px solid var(--lima) }
+
+/* cotizador compacto del carrito */
+.cotizador { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: end; border: 2px dashed var(--borde); padding: 12px 14px; margin-bottom: 10px }
+.cotizador .cot-cp { display: grid; gap: 4px; margin: 0; font-size: 13px }
+.cotizador .cot-cp input { width: 100% }
+.cotizador .cotiza { margin: 0; font-size: 14px }
+.cotiza b { color: inherit }
+.entrega { padding: 9px 12px !important }
+.entrega small { font-size: 12.5px }
+.entrega.apagada { opacity: .45; pointer-events: none }

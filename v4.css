@@ -1,0 +1,90 @@
+/* v4 · pulida: lo que cambia respecto de la v3-fuerte (que queda igual). */
+
+/* ---------- Cómo funciona: mapa de niveles (sin tarjetas) */
+.mapa { position: relative; max-width: 1000px; margin: 84px auto 0; --m: 0 }
+.mapa-camino { position: absolute; left: 16.66%; right: 0; top: 30px; height: 8px;
+  background: repeating-linear-gradient(90deg, var(--borde) 0 12px, transparent 12px 20px) }
+.mapa-relleno { position: absolute; inset: 0 auto 0 0; width: calc(var(--m) * 100%);
+  background: repeating-linear-gradient(90deg, var(--rosa) 0 12px, #ff8cc4 12px 20px); box-shadow: 0 0 12px rgba(255, 94, 168, .55) }
+/* Karting (imagen provista por Matías, SOLO demo: reemplazar antes de la web real). Mostrado a 2x. */
+.mapa-heroe { position: absolute; top: -66px; left: calc(16.66% + var(--m) * 83.34%); width: 138px; height: 102px; translate: -50% 0;
+  background: url(comun/img/kart-demo.png) 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 rgba(13, 11, 31, .8)); z-index: 2 }
+.mapa.anda .mapa-heroe { animation: bache .18s steps(2) infinite }
+@keyframes bache { 50% { translate: -50% -2px } }
+.mapa-heroe.izq { scale: -1 1 }
+.mapa.llego .mapa-heroe { animation: festejo .5s steps(3) }
+@keyframes festejo { 50% { translate: -50% -12px } }
+.mapa-niveles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative }
+.nivel { text-align: center; display: grid; justify-items: center; align-content: start }
+.nodo { width: 60px; height: 60px; display: grid; place-items: center; font: 900 30px Doto, monospace; color: var(--suave);
+  background: var(--panel); border: 4px solid var(--borde); box-shadow: 5px 5px 0 #0d0b1f; margin-bottom: 20px; position: relative; z-index: 1;
+  transition: background .2s steps(2), color .2s steps(2), border-color .2s steps(2) }
+.nivel.on .nodo { background: var(--amarillo); color: var(--fondo); border-color: #fff3c4; animation: moneda .4s steps(3) }
+@keyframes moneda { 40% { translate: 0 -10px } }
+.nivel .lvl { font: 700 13px Mono, monospace; color: var(--rosa); margin: 0 0 4px }
+.nivel h3 { font: 900 30px Doto, monospace; text-transform: uppercase; margin: 0 0 8px }
+.nivel p:last-child { color: var(--suave); margin: 0; max-width: 280px }
+.nivel:not(.on) h3, .nivel:not(.on) p:last-child { opacity: .45; transition: opacity .3s }
+@media (max-width: 820px) {
+  .mapa { margin-top: 10px; padding-bottom: 96px }
+  .nivel { align-content: start }
+  .mapa-camino { left: 28px; right: auto; top: 30px; bottom: 0; width: 8px; height: auto;
+    background: repeating-linear-gradient(180deg, var(--borde) 0 12px, transparent 12px 20px) }
+  .mapa-relleno { inset: 0 0 auto 0; width: auto; height: calc(var(--m) * 100%);
+    background: repeating-linear-gradient(180deg, var(--rosa) 0 12px, #ff8cc4 12px 20px) }
+  .mapa-heroe { left: 44px; top: calc(var(--m) * (100% - 51px)); translate: 0 0; width: 69px; height: 51px; background-size: 100% 100%; background-position: 0 0 }
+  .mapa.anda .mapa-heroe { animation: bache-v .18s steps(2) infinite }
+  @keyframes bache-v { 50% { translate: 0 -2px } }
+  .mapa-niveles { padding-left: 0 }
+  .nivel { column-gap: 58px }
+  .mapa.llego .mapa-heroe { animation: festejo-v .5s steps(3) }
+  @keyframes festejo-v { 50% { translate: 0 -12px } }
+  .mapa-niveles { grid-template-columns: 1fr; gap: 40px }
+  .nivel { text-align: left; justify-items: start; grid-template-columns: 60px 1fr; column-gap: 54px }
+  .nodo { grid-row: 1 / span 3; margin: 0 }
+  .nivel p:last-child { max-width: none }
+}
+
+/* ---------- Beneficios: franja tipo HUD, sin cajas */
+.v4 .porque { padding-top: 90px }
+.porque-etq { text-align: center; margin: 0 0 18px }
+.v4 .porque ul { gap: 0; border-block: 3px solid var(--borde); padding: 26px 0; background: linear-gradient(90deg, rgba(31, 26, 66, 0), rgba(31, 26, 66, .7) 20%, rgba(31, 26, 66, .7) 80%, rgba(31, 26, 66, 0)) }
+.v4 .porque li { background: none; border: 0; border-radius: 0; padding: 4px 24px; display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: start }
+.v4 .porque li + li { border-left: 2px dashed var(--borde) }
+.v4 .porque img { width: 40px; height: 40px; margin: 2px 0 0; grid-row: 1 / span 2 }
+.v4 .porque h3 { font-size: 17px; margin: 0 0 2px }
+.v4 .porque p { font-size: 14px }
+@media (max-width: 820px) {
+  .v4 .porque ul { grid-template-columns: 1fr 1fr; row-gap: 22px }
+  .v4 .porque li { padding: 4px 14px }
+  .v4 .porque li:nth-child(3) { border-left: 0 }
+}
+@media (max-width: 560px) { .v4 .porque ul { grid-template-columns: 1fr } .v4 .porque li + li { border-left: 0; border-top: 2px dashed var(--borde); padding-top: 18px } }
+
+/* ---------- Cotizador en celu: la escena arriba y la barrita pegada abajo, para ver crecer a la guerrera mientras la movés */
+@media (max-width: 820px) {
+  .v4 .av-cont { display: flex; flex-direction: column; gap: 0; padding: 12px 14px 0 }
+  .v4 .av-escena { order: 0; min-height: 200px; margin: 0 }
+  .v4 .av-panel { order: 1; position: relative; z-index: 2; margin-bottom: 14px; padding: 16px 18px; gap: 10px }
+  .v4 .av-panel h2 { font-size: 24px }
+  .v4 .av-texto { display: none }
+  .v4 .av-suelo { display: none }
+  .v4 .av-escena::after { content: ""; position: absolute; inset: auto -14px 0; height: 14px; z-index: -1;
+    background: linear-gradient(#3c8a4f 0 8px, #2b6e3e 8px 14px) }
+}
+
+/* ---------- Meta: línea de llegada a cuadros + banderín de carrera (después del nivel 3) */
+.meta { position: absolute; left: 91%; top: 4px; width: 14px; height: 60px; translate: -50% 0; z-index: 1;
+  background: repeating-conic-gradient(#f1eeff 0 25%, #14112b 0 50%) 0 0 / 14px 14px; box-shadow: 0 0 0 2px #0d0b1f, 4px 4px 0 2px rgba(13, 11, 31, .6) }
+.meta-bandera { position: absolute; left: 50%; bottom: 100%; width: 4px; height: 62px; translate: -50% 0; background: #d8d3f0; box-shadow: 0 0 0 2px #0d0b1f }
+.meta-bandera::after { content: ""; position: absolute; left: 4px; top: 0; width: 46px; height: 32px; transform-origin: 0 50%;
+  background: repeating-conic-gradient(#f1eeff 0 25%, #14112b 0 50%) 0 0 / 16px 16px; box-shadow: 0 0 0 2px #0d0b1f }
+.mapa.llego .meta-bandera::after { animation: flamea .28s steps(2) 6 }
+@keyframes flamea { 50% { transform: skewY(-9deg) scaleX(.9) } }
+@media (max-width: 820px) {
+  .meta { left: 6px; top: auto; bottom: 62px; width: 64px; height: 14px; translate: 0 0 }
+  .meta-bandera { left: auto; right: -2px; bottom: 100%; height: 50px; translate: 0 0 }
+  .meta-bandera::after { width: 38px; height: 26px; background-size: 13px 13px }
+}
+@media (prefers-reduced-motion: reduce) { .mapa.llego .meta-bandera::after { animation: none } }

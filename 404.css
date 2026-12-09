@@ -1,0 +1,20 @@
+@font-face{font-family:Doto;src:url(/demo-nacho3d/comun/fuentes/doto-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Brico;src:url(/demo-nacho3d/comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Mono;src:url(/demo-nacho3d/comun/fuentes/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--fondo:#14112b;--borde:#3a3170;--texto:#f1eeff;--suave:#b8b2e0;--rosa:#ff5ea8;--cian:#3df5ff;--amarillo:#ffc93c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:grid;place-items:center;color:var(--texto);font:400 18px/1.5 Brico,system-ui,sans-serif;
+  background:radial-gradient(ellipse 50% 45% at 50% 45%,rgba(90,47,166,.5),rgba(20,17,43,0) 70%),url(/demo-nacho3d/comun/img/fondo-catalogo.png) center/480px 480px,var(--fondo);image-rendering:pixelated}
+.go{text-align:center;padding:40px 24px;display:grid;justify-items:center;image-rendering:auto}
+.go-heroe{width:76px;height:96px;image-rendering:pixelated;rotate:90deg;margin:0 0 6px;filter:grayscale(.5) drop-shadow(4px 4px 0 #0d0b1f);opacity:.9}
+.go-etq{font:700 14px Mono,monospace;color:var(--cian);margin:0 0 6px}
+.go-tit{font:900 clamp(64px,13vw,150px)/.9 Doto,monospace;text-transform:uppercase;margin:0;color:var(--rosa);text-shadow:7px 7px 0 #0d0b1f;animation:glitch 4s steps(1) infinite}
+@keyframes glitch{93%{text-shadow:-5px 0 var(--cian),5px 0 var(--amarillo),7px 7px 0 #0d0b1f;translate:3px 0}95%{text-shadow:5px 0 var(--cian),-5px 0 var(--amarillo),7px 7px 0 #0d0b1f;translate:-3px 0}97%,100%{text-shadow:7px 7px 0 #0d0b1f;translate:0 0}}
+.go-sub{color:var(--suave);max-width:440px;margin:18px 0 22px;text-wrap:balance}
+.go-cont{font:800 22px Mono,monospace;color:var(--amarillo);margin:0 0 26px;animation:titila 1.4s ease-in-out infinite}
+@keyframes titila{50%{opacity:.25}}
+.go-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.go-btn{padding:14px 24px;background:var(--amarillo);color:var(--fondo);font-weight:800;text-decoration:none;box-shadow:0 5px 0 #b8861f}
+.go-btn.sec{background:transparent;color:var(--texto);border:2px solid var(--borde);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

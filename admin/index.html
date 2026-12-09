@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1e1a33">
+<title>Panel · Kaiser 3D</title>
+<link rel="icon" type="image/png" href="../marca/favicon.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<section id="v-login" hidden>
+  <form id="f-login" class="login">
+    <img src="../marca/logo-violeta.png" alt="Kaiser 3D" width="220" height="59">
+    <h1>Panel de Kaiser</h1>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
+    <p class="error" id="err-login" hidden></p>
+    <button class="btn lima grande" type="submit">Entrar</button>
+    <p class="muted chico">Después te pide el código de 6 números de tu celular.</p>
+  </form>
+</section>
+
+<section id="v-sin-config" hidden>
+  <div class="login"><h1>Panel sin conectar</h1><p>Falta conectar la base de datos (archivo <code>supabase.json</code>). Avisale a Matías.</p></div>
+</section>
+
+<section id="v-app" hidden>
+  <aside class="menu" id="menu">
+    <div class="menu-cab"><img src="../marca/logo-violeta.png" alt="Kaiser 3D" width="130" height="35"><button class="btn gris solo-celu" id="b-menu" type="button">Menú</button></div>
+    <nav id="nav"></nav>
+    <div class="menu-pie"><a href="../" target="_blank" rel="noopener">Ver la web ↗</a><button class="link" id="b-salir" type="button">Salir</button></div>
+  </aside>
+  <main class="principal" id="vista"></main>
+</section>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

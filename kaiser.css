@@ -1,0 +1,286 @@
+/* Kaiser 3D · rebranding sobre la v4-pulida: misma estética retro, colores del logo.
+   Navy #1e1a33 · violeta #8644cc · lima #bede17 · lavanda #d8b1fc */
+:root {
+  --fondo: #1e1a33; --panel: #29234a; --borde: #4a3e85; --texto: #f6f0ff; --suave: #d8b1fc;
+  --rosa: #8644cc; --cian: #d8b1fc; --amarillo: #bede17; --verde: #bede17;
+  --violeta: #8644cc; --lima: #bede17; --lavanda: #d8b1fc; --ease: cubic-bezier(.23, 1, .32, 1);
+}
+.kaiser { background: var(--fondo) }
+.kaiser .header { background: rgba(30, 26, 51, .88) }
+.kaiser .logo img { height: 40px; width: auto; display: block }
+.kaiser .zocalo .logo img { height: 52px }
+.kaiser .btn { box-shadow: 0 -4px 0 0 #8ea40c inset, 4px 0 0 0 var(--fondo), -4px 0 0 0 var(--fondo), 0 4px 0 0 var(--fondo), 0 -4px 0 0 var(--fondo), 0 0 0 4px var(--lavanda) }
+.kaiser .btn-wa { color: var(--fondo); box-shadow: 0 -4px 0 0 #8ea40c inset, 0 0 0 3px var(--fondo) }
+.kaiser .btn-sec { color: var(--texto); box-shadow: 0 -4px 0 0 #120f22 inset; outline: 3px solid var(--lavanda); outline-offset: -3px }
+.kaiser h1 { text-shadow: 6px 6px 0 var(--fondo), 0 0 34px rgba(134, 68, 204, .6) }
+.kaiser h1 span, .kaiser h2 span { color: var(--lima) }
+.kaiser .etq { color: var(--lavanda) }
+.kaiser .imp-cama { background: repeating-linear-gradient(90deg, var(--lima) 0 12px, #9fbb10 12px 24px); border-top-color: #eef7b8 }
+.kaiser .imp-fantasma { filter: grayscale(1) brightness(2.2) }
+.kaiser .marquesina b { color: var(--lima) }
+.kaiser .ficha-foto { background: repeating-conic-gradient(#2c2550 0 25%, #241e44 0 50%) 0 0 / 28px 28px }
+.kaiser .ficha-foto.con-foto { background: #f7f6f9 }
+.kaiser .car-puntos { background: rgba(30, 26, 51, .6) }
+
+/* ---------- zócalo con los colores del logo */
+.kaiser .zocalo { background: var(--lima); color: var(--fondo); border-top: 6px solid var(--fondo); box-shadow: 0 -6px 0 var(--violeta) }
+.kaiser .z-marca p { color: var(--fondo) }
+.kaiser .red { background: var(--fondo); border-color: var(--fondo); box-shadow: 4px 4px 0 var(--violeta) }
+.kaiser .z-final { background: var(--fondo); color: var(--lavanda) }
+
+/* ---------- destacados: carrusel de a uno, pasa solo */
+.destacados { position: relative; overflow: hidden; border: 3px solid var(--borde); background: var(--panel); max-width: 1120px; margin: 0 auto }
+.dest-pista { display: flex; transition: transform .7s var(--ease) }
+.dest-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1.15fr 1fr; min-height: 520px }
+.dest-foto { padding: 0; border: 0; background: #f7f6f9; cursor: pointer; overflow: hidden; position: relative }
+.dest-foto img { width: 100%; height: 100%; object-fit: contain; display: block; position: absolute; inset: 0; }
+.dest-info { padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 12px }
+.dest-num { font: 900 22px Doto, monospace; color: var(--lima); margin: 0 }
+.dest-info .card-cat { margin: 0; color: var(--lavanda); font: 600 13px Mono, monospace; letter-spacing: .05em; text-transform: uppercase }
+.dest-nombre { font: 900 clamp(30px, 3.4vw, 46px)/1 Doto, monospace; text-transform: uppercase; margin: 0 }
+.dest-desc { color: var(--suave); margin: 0; max-width: 42ch }
+.dest-precio { font: 700 20px Brico, sans-serif; margin: 4px 0 8px }
+.dest-btns { display: flex; gap: 14px; flex-wrap: wrap }
+.dest-flecha { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border: 3px solid var(--fondo); background: var(--lima); color: var(--fondo);
+  font: 900 26px/1 Brico, sans-serif; cursor: pointer; z-index: 2; box-shadow: 4px 4px 0 var(--fondo); transition: transform .16s var(--ease) }
+.dest-flecha.prev { left: 12px } .dest-flecha.next { left: calc(57.5% - 60px) }
+.dest-flecha:active { transform: scale(.94) }
+.dest-puntos { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; z-index: 2; background: rgba(30, 26, 51, .7); padding: 7px 9px }
+.dest-punto { width: 12px; height: 12px; border: 0; padding: 0; background: rgba(246, 240, 255, .45); cursor: pointer; position: relative }
+.dest-punto::after { content: ""; position: absolute; inset: -12px } /* área de toque cómoda */
+.dest-punto.on { background: var(--lima); width: 28px }
+.dest-tiempo { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--lima); transform-origin: 0 50%; transform: scaleX(0); z-index: 3 }
+@keyframes dest-tiempo { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.dest-ayuda { text-align: center; font: 600 13px Mono, monospace; color: var(--suave); margin: 14px 0 0 }
+.dest-cta { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 34px }
+@media (hover: hover) and (pointer: fine) { .dest-flecha:hover { transform: translate(-2px, -2px) } }
+@media (max-width: 820px) {
+  .dest-slide { grid-template-columns: 1fr; min-height: 0 }
+  .dest-foto { aspect-ratio: 1 }
+  .dest-flecha { top: 0; translate: 0 0; margin-top: calc(50vw - 40px) }
+  .dest-flecha.next { left: auto; right: 12px }
+  .dest-puntos { bottom: auto; top: calc(100vw - 80px) }
+}
+@media (prefers-reduced-motion: reduce) { .dest-pista { transition: none } }
+
+/* ---------- "hecho en casa" (antes "por qué") */
+.porque-tit { margin-bottom: 30px }
+.kaiser .porque ul { background: linear-gradient(90deg, rgba(41, 35, 74, 0), rgba(41, 35, 74, .8) 20%, rgba(41, 35, 74, .8) 80%, rgba(41, 35, 74, 0)) }
+
+/* ---------- CATÁLOGO (página aparte) */
+.cat-cab { max-width: 1180px; margin: 0 auto; padding: 70px 24px 10px; text-align: center }
+.cat-cab h1 { font-size: clamp(48px, 8vw, 104px) }
+.cat-cab p { color: var(--suave); max-width: 56ch; margin: 18px auto 0 }
+.cat-layout { max-width: 1240px; margin: 0 auto; padding: 30px 24px 80px; display: grid; grid-template-columns: 270px 1fr; gap: 32px; align-items: start }
+.panel-filtros { position: sticky; top: 88px; display: grid; gap: 22px; background: var(--panel); border: 3px solid var(--borde); padding: 20px }
+.panel-filtros h2 { font-size: 22px; margin: 0 }
+.f-grupo { display: grid; gap: 10px }
+.f-grupo > p { margin: 0; font: 700 12px Mono, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--lavanda) }
+.f-chips { display: flex; flex-wrap: wrap; gap: 8px }
+.kaiser .filtro { font-size: 14px; padding: 7px 13px; color: var(--texto); border-color: var(--borde); transition: background-color .15s, color .15s, transform .12s var(--ease) }
+.kaiser .filtro small { opacity: .6; font-size: 12px; margin-left: 2px }
+.kaiser .filtro.on { background: var(--lima); color: var(--fondo); border-color: var(--lima) }
+.kaiser .filtro:active { transform: scale(.96) }
+.buscador { position: relative }
+.buscador input { width: 100%; font: 600 16px Brico, sans-serif; padding: 13px 14px 13px 42px; background: var(--fondo); color: var(--texto); border: 3px solid var(--borde); border-radius: 0 }
+.buscador input:focus { outline: none; border-color: var(--lima) }
+.buscador svg { position: absolute; left: 13px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; stroke: var(--lavanda); fill: none; stroke-width: 2.4 }
+.orden select { width: 100%; font: 600 15px Brico, sans-serif; padding: 10px; background: var(--fondo); color: var(--texto); border: 3px solid var(--borde) }
+.limpiar { background: none; border: 0; color: var(--lavanda); font: 600 14px Mono, monospace; text-decoration: underline; cursor: pointer; justify-self: start; padding: 4px 0 }
+.cat-barra { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font: 600 14px Mono, monospace; color: var(--suave) }
+.kaiser .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px }
+.kaiser .card { border-radius: 0; border: 3px solid var(--borde); animation: entra .5s var(--ease) both; animation-delay: calc(var(--i) * 40ms) }
+@keyframes entra { from { opacity: 0; transform: translateY(12px) } }
+.kaiser .card-foto { aspect-ratio: 1; position: relative; padding: 0; border: 0; background: #f7f6f9; cursor: pointer; overflow: hidden; display: block; width: 100% }
+.kaiser .card-foto .foto-real { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.kaiser .card-foto .foto-2 { display: none }
+@media (hover: hover) and (pointer: fine) {
+  .kaiser .card:hover { border-color: var(--lima); transform: translateY(-4px) }
+}
+.kaiser .card-cuerpo { gap: 6px }
+.card-fila { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 0 8px }
+.card-cm { font: 600 13px Mono, monospace; color: var(--suave) }
+.kaiser .card-precio { margin: 0 }
+.vacio { text-align: center; padding: 60px 20px; border: 3px dashed var(--borde); color: var(--suave) }
+.vacio b { display: block; font: 900 30px Doto, monospace; color: var(--texto); margin-bottom: 8px }
+.panel-abrir { display: none }
+@media (max-width: 900px) {
+  .cat-layout { grid-template-columns: 1fr }
+  .panel-filtros { position: static }
+  .panel-filtros:not(.abierto) .f-ocultable { display: none }
+  .panel-abrir { display: inline-flex; justify-self: start }
+  .kaiser .grilla { grid-template-columns: 1fr 1fr; gap: 12px }
+  .kaiser .card-cuerpo { padding: 12px }
+  .kaiser .card-nombre { font-size: 16px }
+}
+
+/* ---------- pedí tu impresión personalizada */
+.personalizado { max-width: 1180px; margin: 0 auto 90px; padding: 0 24px; scroll-margin-top: 90px }
+.perso-caja { display: grid; grid-template-columns: 1fr 1.1fr; border: 3px solid var(--lima); background: var(--panel); box-shadow: 10px 10px 0 var(--violeta) }
+.perso-txt { padding: clamp(26px, 4vw, 46px); display: grid; gap: 16px; align-content: center; background: var(--violeta) }
+.perso-txt h2 { font-size: clamp(34px, 4.4vw, 58px) }
+.perso-txt p { margin: 0; color: #f4eaff }
+.perso-pasos { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; font: 600 15px Brico, sans-serif }
+.perso-pasos li::before { content: "▸ "; color: var(--lima) }
+.perso-form { padding: clamp(22px, 3.4vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.perso-form label { display: grid; gap: 6px; font: 600 13px Mono, monospace; color: var(--lavanda) }
+.perso-form .ancho { grid-column: 1 / -1 }
+.perso-form input, .perso-form select, .perso-form textarea { font: 500 16px Brico, sans-serif; padding: 11px; background: var(--fondo); color: var(--texto); border: 3px solid var(--borde) }
+.perso-form input:focus, .perso-form select:focus, .perso-form textarea:focus { outline: none; border-color: var(--lima) }
+.perso-form .trampa { position: absolute; left: -9999px }
+.perso-form .btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px }
+@media (max-width: 820px) { .perso-caja { grid-template-columns: 1fr } .perso-form { grid-template-columns: 1fr } }
+.perso-txt .perso-etq { color: #eef7b8; margin: 0 }
+.kaiser .imp-marco::before { content: "KAISER 3D · PLA SILK 0.2 mm" }
+@media (min-width: 821px) { .dest-flecha.next { left: calc(53.5% - 60px) } }
+@media (min-width: 901px) { .panel-filtros { max-height: calc(100vh - 110px); overflow: auto; scrollbar-width: thin } }
+@media (max-width: 900px) {
+  .kaiser .card-foto .badge { font-size: 10px; padding: 3px 6px; top: 8px; left: 8px; right: auto; max-width: calc(100% - 16px) }
+  .card-fila { flex-direction: column; align-items: flex-start; gap: 2px }
+  .kaiser .card-precio { font-size: 18px }
+  .kaiser .card-cat { font-size: 10px }
+  .kaiser .card-btn { padding: 11px 10px }
+}
+
+/* hecho en casa: etiqueta más separada del título; 3 beneficios (sin pintado) */
+.porque-tit .etq { margin-bottom: 22px }
+.kaiser .porque ul { grid-template-columns: repeat(3, 1fr) }
+@media (max-width: 820px) { .kaiser .porque ul { grid-template-columns: 1fr } .kaiser .porque li + li { border-left: 0; border-top: 2px dashed var(--borde); padding-top: 18px } }
+.kaiser .badge.listo, .kaiser .imp-listo { color: var(--fondo) }
+.kaiser .flota-wa svg { stroke: var(--fondo) }
+/* etiquetas del catálogo: listo = lima, a pedido = lila; texto violeta oscuro */
+.kaiser .badge.listo { background: var(--lima); color: var(--fondo) }
+.kaiser .badge.pedido { background: var(--lavanda); color: var(--fondo) }
+.kaiser .imp-barra i { background: repeating-linear-gradient(90deg, var(--lima) 0 8px, #9fbb10 8px 16px) }
+/* caja "pedí tu impresión personalizada" alineada con el catálogo (mismo ancho y bordes; la sombra queda dentro de la línea) */
+.personalizado { max-width: 1240px }
+.perso-caja { margin-right: 10px }
+/* todas las fotos 1:1 y completas (sin bandas) */
+.kaiser .card-foto .foto-real { object-fit: cover }
+.dest-slide { grid-template-columns: minmax(0, 540px) 1fr; min-height: 0 }
+.dest-foto { aspect-ratio: 1 }
+.dest-foto img { object-fit: cover }
+@media (min-width: 821px) { .dest-flecha.next { left: calc(min(540px, 50%) - 60px) } }
+@media (max-width: 820px) { .dest-slide { grid-template-columns: 1fr } }
+/* flechas de destacados por fuera de la caja */
+.dest-env { position: relative; max-width: 1120px; margin: 0 auto }
+@media (min-width: 821px) {
+  .dest-env { max-width: min(1120px, calc(100% - 150px)) }
+  .dest-env .dest-flecha.prev { left: -74px; right: auto }
+  .dest-env .dest-flecha.next { left: auto; right: -74px }
+}
+/* flecha dibujada y centrada exacto en el botón (el carácter ‹ › quedaba corrido) */
+.dest-flecha { display: grid; place-items: center; padding: 0; font-size: 0 }
+.dest-flecha::before { content: ""; width: 12px; height: 12px; border-left: 4px solid currentColor; border-bottom: 4px solid currentColor; box-sizing: border-box }
+.dest-flecha.prev::before { transform: translateX(2px) rotate(45deg) }
+.dest-flecha.next::before { transform: translateX(-2px) rotate(-135deg) }
+.dest-flecha { color: var(--fondo) }
+.dest-flecha::before { position: absolute; left: 50%; top: 50%; margin: -6px 0 0 -6px }
+.kaiser .resenas .resenas-grilla { margin-top: 64px }
+/* filtros más compactos: chips uno al lado del otro, panel sin scroll propio */
+.cat-layout { grid-template-columns: 290px 1fr }
+.panel-filtros { gap: 16px; padding: 18px }
+.f-grupo { gap: 8px }
+.f-chips { gap: 6px }
+.kaiser .filtro { font-size: 13px; padding: 5px 10px }
+.kaiser .filtro small { font-size: 11px }
+@media (min-width: 901px) { .panel-filtros { max-height: none; overflow: visible } }
+/* separadores retro entre secciones: línea de píxeles + gemas + "STAGE 0X" */
+.sep-pixel { display: flex; align-items: center; gap: 14px; max-width: 1180px; margin: 120px auto 0; padding: 0 24px; color: var(--lavanda); font: 700 12px Mono, monospace; letter-spacing: .18em }
+.sep-pixel::before, .sep-pixel::after { content: ""; flex: 1; height: 8px;
+  background: repeating-linear-gradient(90deg, var(--borde) 0 8px, transparent 8px 16px), repeating-linear-gradient(90deg, transparent 0 8px, var(--violeta) 8px 16px);
+  background-size: 100% 4px; background-position: 0 0, 0 4px; background-repeat: no-repeat }
+.sep-pixel b { font-weight: 700; white-space: nowrap }
+.sep-gema { width: 4px; height: 4px; margin: 0 12px; color: var(--lima); background: currentColor;
+  box-shadow: 4px 0, -4px 0, 0 4px, 0 -4px, 8px 0, -8px 0, 0 8px, 0 -8px, 4px 4px, -4px 4px, 4px -4px, -4px -4px,
+    0 12px var(--violeta), 0 -12px var(--violeta), 12px 0 var(--violeta), -12px 0 var(--violeta); animation: gema 1.6s steps(2) infinite }
+.sep-pixel .sep-gema:last-child { animation-delay: .8s }
+@keyframes gema { 50% { translate: 0 -4px } }
+@media (prefers-reduced-motion: reduce) { .sep-gema { animation: none } }
+.sep-pixel + .seccion, .sep-pixel + .porque, .sep-pixel + .faq { padding-top: 96px }
+@media (max-width: 600px) { .sep-pixel { margin-top: 80px; gap: 8px } .sep-pixel + .seccion, .sep-pixel + .porque, .sep-pixel + .faq { padding-top: 64px } }
+.kaiser .sep-pixel + .faq { padding-top: 0; margin-top: 96px }
+/* grupos de filtros creados desde el panel */
+.f-grupos { display: grid; gap: 16px }
+.f-grupos:empty { display: none }
+.kaiser .badge.agotado { background: #5b5470; color: #fff }
+
+/* ================= TIENDA ================= */
+/* botón del carrito en el menú */
+.btn-carrito { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: auto; margin-right: 10px; color: var(--texto); border: 3px solid var(--lavanda); background: var(--fondo) }
+.btn-carrito svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round }
+.btn-carrito:hover { background: var(--panel) }
+.carrito-n { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 22px; padding: 0 5px; display: grid; place-items: center; background: var(--lima); color: var(--fondo); font: 800 12px/1 Mono, monospace; border: 2px solid var(--fondo) }
+.nav-ml { color: var(--lima) !important }
+@media (max-width: 900px) { .btn-carrito { margin-right: 8px; width: 42px; height: 42px } }
+
+/* aviso al agregar */
+.aviso-tienda { position: fixed; left: 50%; bottom: 90px; translate: -50% 20px; z-index: 80; background: var(--lima); color: var(--fondo); font-weight: 800; padding: 13px 18px; border: 3px solid var(--fondo); box-shadow: 4px 4px 0 var(--fondo); opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; max-width: calc(100vw - 32px) }
+.aviso-tienda.visible { opacity: 1; translate: -50% 0; pointer-events: auto }
+.aviso-tienda a { color: var(--fondo); margin-left: 8px }
+
+/* colores en la ficha (cuadraditos arriba a la derecha de la foto) */
+.ficha-foto { position: relative }
+.ficha-colores { position: absolute; top: 12px; right: 12px; z-index: 3; display: flex; gap: 8px; padding: 6px; background: #ffffffd9; border: 2px solid var(--fondo) }
+.color-cuadro { width: 30px; height: 30px; padding: 0; border: 2px solid #fff; outline: 2px solid #0003; background: var(--c); cursor: pointer }
+.color-cuadro.on { outline: 3px solid var(--violeta); outline-offset: 1px }
+.color-cuadro:focus-visible { outline: 3px solid var(--lima) }
+.ficha-color { margin: -4px 0 8px; font: 700 13px Mono, monospace; color: var(--lavanda); letter-spacing: .04em }
+.ficha-acciones { display: flex; flex-wrap: wrap; gap: 10px }
+.ficha-acciones .btn:disabled { opacity: .45; cursor: not-allowed }
+.cat-ml { margin-top: 16px }
+.cat-ml .btn-ml[hidden] { display: none }
+
+/* página del carrito */
+.compra { max-width: 1180px; margin: 0 auto; padding: 10px 24px 90px; display: grid; grid-template-columns: 1fr 440px; gap: 28px; align-items: start }
+.compra-items { display: grid; gap: 12px }
+.compra-items .vacio { display: grid; gap: 14px; justify-items: start }
+.c-item { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; background: var(--panel); border: 3px solid var(--borde); padding: 12px }
+.c-item img { width: 96px; height: 96px; object-fit: cover; background: #fff }
+.c-info h3 { margin: 0 0 4px; font-size: 18px }
+.c-op { margin: 0; color: var(--lavanda); font: 700 13px Mono, monospace }
+.c-precio { margin: 6px 0 0; color: var(--lima); font-weight: 800 }
+.c-cant { display: flex; align-items: center; gap: 8px }
+.c-btn { width: 38px; height: 38px; border: 2px solid var(--lavanda); background: var(--fondo); color: var(--texto); font: 800 20px/1 sans-serif; cursor: pointer }
+.c-btn:disabled { opacity: .35 }
+.c-n { min-width: 22px; text-align: center; font: 800 17px Mono, monospace }
+.c-quitar { background: none; border: 0; color: var(--lavanda); text-decoration: underline; cursor: pointer; font: inherit; margin-left: 6px }
+.compra-form { position: sticky; top: 90px; background: var(--panel); border: 3px solid var(--borde); padding: 22px; display: grid; gap: 4px }
+.compra-form h2 { font-size: 22px; margin: 6px 0 10px }
+.compra-form label { display: grid; gap: 6px; font-size: 14px; color: var(--lavanda); margin-bottom: 10px }
+.compra-form label small { color: var(--suave) }
+.compra-form input, .compra-form textarea { font: inherit; padding: 11px 12px; background: var(--fondo); color: var(--texto); border: 2px solid var(--borde) }
+.compra-form input:focus, .compra-form textarea:focus { outline: 2px solid var(--lima); outline-offset: 0 }
+.fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px }
+.entregas { display: grid; gap: 8px; margin-bottom: 8px }
+.entrega { display: grid !important; grid-template-columns: 22px 1fr auto; gap: 10px !important; align-items: center; padding: 12px; border: 2px solid var(--borde); background: var(--fondo); cursor: pointer; margin: 0 !important; color: var(--texto) !important }
+.entrega:has(input:checked) { border-color: var(--lima); box-shadow: inset 4px 0 var(--lima) }
+.entrega input { width: 18px; height: 18px; accent-color: var(--lima) }
+.entrega span { display: grid; gap: 2px }
+.entrega b { font-size: 15px }
+.entrega small { color: var(--lavanda); font-size: 13px }
+.entrega em { font-style: normal; font-weight: 800; color: var(--lima); white-space: nowrap }
+.cotiza { margin: -2px 0 10px; font-size: 14px; color: var(--lavanda) }
+.cotiza.ok { color: var(--lima); font-weight: 700 }
+.cotiza.mal { color: #ff9c8a; font-weight: 700 }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0 }
+.resumen { border-top: 2px dashed var(--borde); padding-top: 12px; margin-top: 6px }
+.resumen p { display: flex; justify-content: space-between; margin: 4px 0; color: var(--lavanda) }
+.resumen b { color: var(--texto) }
+.r-total { font-size: 20px; margin-top: 8px !important }
+.r-total b { color: var(--lima) !important }
+.btn-pagar { width: 100%; margin-top: 10px; font-size: 17px; min-height: 54px }
+.error-compra { color: #ff9c8a; font-weight: 800; margin: 6px 0 0 }
+.muted-compra { color: var(--suave); font-size: 13px; margin: 8px 0 0; text-align: center }
+@media (max-width: 900px) {
+  .compra { grid-template-columns: 1fr; padding: 6px 14px 110px }
+  .compra-form { position: static }
+  .c-item { grid-template-columns: 72px 1fr; }
+  .c-item img { width: 72px; height: 72px }
+  .c-cant { grid-column: 1 / -1; justify-content: flex-end }
+  .fila2 { grid-template-columns: 1fr }
+}
+.tienda .flota-barra { display: none }
+.gracias .g-caja { max-width: 560px; margin: 22px auto 0; background: var(--panel); border: 3px solid var(--borde); padding: 18px; text-align: left }
+.g-estado { font: 800 18px Mono, monospace; color: var(--lima); margin-top: 0 }
+.g-total { font-weight: 800; font-size: 18px }

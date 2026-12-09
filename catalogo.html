@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.supabase.co; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; form-action 'self' https://wa.me mailto:; base-uri 'none'">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="marca/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="marca/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="marca/favicon-192.png">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+<meta name="theme-color" content="#1e1a33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaiser Impresiones 3D">
+<meta property="og:title" content="Kaiser Impresiones 3D · Figuras, llaveros y regalos impresos en 3D">
+<meta property="og:description" content="Figuras, criaturas, llaveros, servilleteros y adornos impresos en 3D. Del catálogo o a tu medida.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kaiserimpresiones.com.ar/catalogo.html">
+<meta property="og:url" content="https://kaiserimpresiones.com.ar/catalogo.html">
+<meta property="og:image" content="https://kaiserimpresiones.com.ar/marca/og.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<title>Catálogo · Kaiser Impresiones 3D</title>
+<meta name="description" content="Catálogo completo de Kaiser 3D: buscá por categoría, tamaño y disponibilidad. Navidad, anime, gamer, llaveros, servilleteros, criaturas y miniaturas de rol.">
+<link rel="stylesheet" href="a-retro/estilo.css">
+<link rel="stylesheet" href="variantes/fx.css">
+<link rel="stylesheet" href="v4.css">
+<link rel="stylesheet" href="kaiser.css">
+</head>
+<body class="v3 v4 kaiser catalogo">
+<header class="header">
+  <nav class="nav">
+    <a class="logo" href="index.html"><img src="marca/logo-violeta.png" alt="Kaiser 3D" width="900" height="240"></a>
+    <div class="nav-links"><a href="index.html#destacados-sec">Destacados</a><a href="catalogo.html">Catálogo</a><a href="#personalizado">A medida</a><a href="#personalizado">Contacto</a><a href="index.html#preguntas">FAQ</a></div>
+    <a class="btn btn-wa chico" data-wa target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+<section class="cat-cab">
+  <p class="etq">// catálogo completo</p>
+  <h1>Catálogo</h1>
+  <p>Todo lo que imprimimos, con precio y medida. Elegí, sumalo al carrito y pagalo con Mercado Pago, o compralo en Mercado Libre.</p>
+  <div class="cat-ml"><a class="btn btn-ml" data-red="mercadolibre" target="_blank" rel="noopener">Comprá en Mercado Libre</a></div>
+</section>
+
+<div class="cat-layout">
+  <aside class="panel-filtros" aria-label="Filtros">
+    <div class="buscador"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="buscar" type="search" placeholder="Buscá: dragón, grinch, llavero…" aria-label="Buscar en el catálogo" autocomplete="off"></div>
+    <button class="btn btn-sec chico panel-abrir" type="button" id="abrir-filtros" aria-expanded="false">Filtros ▾</button>
+    <div class="f-grupos" id="f-grupos"></div>
+    <div class="f-grupo f-ocultable"><p>Disponibilidad</p><div class="f-chips" id="f-stock"></div></div>
+    <label class="f-grupo orden f-ocultable"><p>Ordenar</p><select id="orden"><option value="destacado">Destacados primero</option><option value="barato">Menor precio</option><option value="caro">Mayor precio</option><option value="nombre">Nombre (A–Z)</option></select></label>
+    <button class="limpiar f-ocultable" type="button" id="limpiar">Limpiar filtros</button>
+  </aside>
+  <section aria-label="Productos">
+    <div class="cat-barra"><span id="cuenta" aria-live="polite"></span><a href="#personalizado">¿No está lo que buscás? ↓</a></div>
+    <div class="grilla" id="grilla"></div>
+    <div class="vacio" id="vacio" hidden><b>Nada por acá</b>Probá con otra palabra o sacá algún filtro. ¿Lo querés igual? Lo imprimimos a pedido.</div>
+  </section>
+</div>
+
+<section class="personalizado" id="personalizado">
+  <div class="perso-caja">
+    <div class="perso-txt">
+      <p class="etq perso-etq">// a tu medida</p>
+      <h2>Pedí tu impresión <span>personalizada</span></h2>
+      <p>¿Tenés una idea, una foto, un dibujo o un archivo STL? Lo imprimimos. Tu personaje, el logo de tu marca, un regalo con nombre o la pieza que se te rompió.</p>
+      <ul class="perso-pasos"><li>Contanos qué querés y de qué tamaño</li><li>Mandanos la foto o el archivo por WhatsApp</li><li>Te pasamos el precio y arrancamos con una seña del 50 %</li></ul>
+    </div>
+    <form class="perso-form" data-pedido="personalizado" autocomplete="on">
+      <label>Tu nombre<input name="nombre" required maxlength="60"></label>
+      <label>¿Qué querés imprimir?<input name="producto" required maxlength="80" placeholder="Ej: mi perro en 3D"></label>
+      <label>Tamaño aproximado<select name="tamano"><option>Chico (hasta 8 cm)</option><option selected>Mediano (8 a 15 cm)</option><option>Grande (más de 15 cm)</option><option>No sé, aconsejame</option></select></label>
+      <label>Es para<select name="uso"><option>Regalo</option><option>Decoración</option><option>Mi marca o negocio</option><option>Juego de rol / colección</option><option>Repuesto o pieza útil</option></select></label>
+      <label class="ancho">Detalles<textarea name="mensaje" rows="3" maxlength="800" placeholder="Colores, medidas, para cuándo lo necesitás…"></textarea></label>
+      <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+      <div class="ancho btns"><button class="btn btn-wa" type="submit" value="wa">Enviar por WhatsApp</button><button class="btn btn-sec" type="submit" value="mail">Enviar por mail</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="zocalo">
+  <div class="zocalo-in">
+    <div class="z-marca"><a class="logo" href="index.html"><img src="marca/logo-violeta.png" alt="Kaiser 3D" width="900" height="240"></a><p>Impresiones 3D: figuras, criaturas, llaveros y regalos. Del catálogo o a medida.</p></div>
+    <nav class="z-redes" aria-label="Redes sociales">
+      <a class="red" data-red="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="lleno" cx="17.3" cy="6.7" r="1.2"/></svg></a>
+      <a class="red" data-red="tiktok" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5"/></svg></a>
+      <a class="red" data-red="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path class="fino" d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l1-1.6-2-1-1 .8a4.6 4.6 0 0 1-2.2-2.2l.8-1-1-2z"/></svg></a>
+      <a class="red" data-red="mail" aria-label="Mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a>
+      <a class="btn btn-ml z-ml" data-red="mercadolibre" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Comprá en Mercado Libre</a>
+    </nav>
+  </div>
+  <div class="z-final"><p>© 2026 <span data-marca>Kaiser 3D</span> · Todos los derechos reservados</p><p>Hecho por Studio malu</p></div>
+</footer>
+
+<div class="flota flota-barra"><a class="btn" href="#personalizado">Pedido personalizado</a><a class="btn btn-wa" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+<dialog id="ficha" class="ficha"><div class="ficha-caja"></div></dialog>
+<script src="datos.js"></script>
+<script src="online.js"></script>
+<script src="carrito.js"></script>
+<script src="app.js"></script>
+<script src="catalogo.js"></script>
+</body>
+</html>

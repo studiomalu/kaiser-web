@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="a-retro/estilo.css">
 <link rel="stylesheet" href="variantes/fx.css">
 <link rel="stylesheet" href="v4.css">
-<link rel="stylesheet" href="kaiser.css?v=cel1">
+<link rel="stylesheet" href="kaiser.css?v=tr1">
 </head>
 <body class="v3 v4 kaiser tienda">
 <header class="header">
@@ -35,6 +35,11 @@
 <main>
 <section class="cat-cab gracias"><p class="etq">// pedido recibido</p><h1 id="g-tit">¡Gracias por tu compra!</h1>
   <p id="g-txt">Ya tenemos tu pedido. Te escribimos por WhatsApp para coordinar la entrega.</p>
+  <div class="g-transf" id="g-transf" hidden>
+    <p class="g-paso">1 · Transferí <b id="g-monto"></b> al alias</p>
+    <div class="g-alias"><code id="g-alias"></code><button class="btn btn-sec chico" type="button" id="g-copiar">Copiar alias</button></div>
+    <p class="g-paso">2 · Mandanos el pedido y el comprobante por WhatsApp</p>
+  </div>
   <div class="g-caja" id="g-caja" hidden></div>
   <div class="dest-cta"><a class="btn" href="catalogo.html">Seguir mirando</a><a class="btn btn-sec" id="g-wa" target="_blank" rel="noopener">Escribinos por WhatsApp</a></div></section>
 </main>
@@ -52,10 +57,10 @@
   </div>
   <div class="z-final"><p>© 2026 <span data-marca>Kaiser 3D</span> · Todos los derechos reservados</p><a class="hecho-por" href="https://studiomalu.com.ar" target="_blank" rel="noopener">Hecho por <img src="marca/studiomalu.webp" alt="Studio malu" width="180" height="31"></a></div>
 </footer>
-<script src="datos.js"></script>
+<script src="datos.js?v=tr1"></script>
 <script src="online.js"></script>
 <script src="carrito.js"></script>
 <script src="app.js"></script>
-<script src="gracias.js?v=mp1"></script>
+<script src="gracias.js?v=tr1"></script>
 </body>
 </html>

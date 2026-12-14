@@ -1,6 +1,6 @@
 // Kaiser 3D · página del carrito: cantidades, entrega (retiro, envío cotizado por código postal o "lo acordamos"),
 // datos del comprador y pago. Con la base online: crea el pedido (precios y envío los calcula la base) y lleva a
-// Mercado Pago. Sin pago online: arma el pedido y lo manda por WhatsApp.
+// pago por transferencia al alias: arma el pedido y lo manda por WhatsApp con el comprobante.
 (() => {
 const $ = (s) => document.querySelector(s);
 const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -21,8 +21,6 @@ function iniciar() {
   const cfg = D.config || {};
   if (cfg.retiro_texto) $("#txt-retiro").textContent = cfg.retiro_texto;
   if (cfg.envio_acordar === false) $("#op-acordar").remove();
-  const pagoOnline = !!(D.online && cfg.pago_online);
-  if (!pagoOnline) { $("#b-pagar").textContent = "Enviar pedido por WhatsApp"; $("#txt-pago").textContent = "Te mandamos el pedido armado por WhatsApp y coordinamos el pago (transferencia o Mercado Pago) y la entrega."; }
 
   const envio = () => {
     if (f.entrega.value !== "envio") return 0;
@@ -80,25 +78,18 @@ function iniciar() {
       let numero = "", total = Carrito.total() + (envio() || 0);
       if (D.online) {                                                // pedido en la base: precios y envío los calcula ella
         const r = await fetch(`${D.cfg.url}/rest/v1/rpc/crear_pedido`, { method: "POST", headers: { apikey: D.cfg.anon, "content-type": "application/json" },
-          body: JSON.stringify({ d: { ...d, telefono: tel, medio: pagoOnline ? "mercadopago" : "whatsapp", items: l.map((i) => ({ slug: i.slug, opcion: i.opcion, color: i.color, cantidad: i.cantidad })) } }) });
+          body: JSON.stringify({ d: { ...d, telefono: tel, medio: "whatsapp", items: l.map((i) => ({ slug: i.slug, opcion: i.opcion, color: i.color, cantidad: i.cantidad })) } }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.message || "No se pudo crear el pedido");
         numero = j.numero; total = j.total;
         sessionStorage.setItem("kaiser-ultimo", JSON.stringify({ numero, tel }));
-        if (pagoOnline) {
-          const p = await fetch(`${D.cfg.url}/functions/v1/tienda/pagar`, { method: "POST", headers: { apikey: D.cfg.anon, "content-type": "application/json" },
-            body: JSON.stringify({ numero, telefono: tel }) });
-          const pj = await p.json().catch(() => ({}));
-          if (!p.ok || !/^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.ar)?\//.test(pj.url || "")) throw new Error(pj.error || "No se pudo abrir Mercado Pago");
-          Carrito.vaciar(); location.href = pj.url; return;
-        }
       }
-      // Sin pago online: el pedido va armado por WhatsApp
+      // El pedido va armado por WhatsApp; el pago es por transferencia al alias
       const entrega = d.entrega === "retiro" ? "Retiro" : d.entrega === "acordar" ? "Lo acordamos" : `Envío a ${d.direccion}, ${d.localidad} (CP ${d.cp}) · ${zonaDe(d.cp).nombre}`;
       const texto = [`Hola ${MARCA.nombre}! Quiero hacer este pedido${numero ? " (" + numero + ")" : ""}:`,
         ...l.map((i) => `• ${i.cantidad} x ${i.nombre} (${[i.opcion, i.color].filter(Boolean).join(", ")}) ${plata(i.precio * i.cantidad)}`),
-        `Entrega: ${entrega}`, `Total: ${plata(total)}${d.entrega === "acordar" ? " + envío a convenir" : ""}`, `Soy ${d.nombre.trim()}.`, d.notas.trim()].filter(Boolean).join("\n");
-      sessionStorage.setItem("kaiser-wa", texto);                    // gracias.html muestra el botón para mandarlo
+        `Entrega: ${entrega}`, `Total: ${plata(total)}${d.entrega === "acordar" ? " + envío a convenir" : ""}`, `Pago por transferencia al alias ${MARCA.alias}. Te mando el comprobante.`, `Soy ${d.nombre.trim()}.`, d.notas.trim()].filter(Boolean).join("\n");
+      sessionStorage.setItem("kaiser-wa", texto); sessionStorage.setItem("kaiser-total", String(Math.round(total)));                    // gracias.html muestra el botón para mandarlo
       Carrito.vaciar();
       location.href = "gracias.html" + (numero ? "?n=" + encodeURIComponent(numero) : "");
     } catch (er) {

@@ -2,6 +2,7 @@
 const MARCA = {
   nombre: "Kaiser 3D",
   whatsapp: "5491158860602",            // WhatsApp de Nacho (13/12/2026)
+  alias: "Kaiser3d",                    // alias para transferencias (Nacho, 14/12/2026)
   mail: "hola@kaiser3d.com.ar",         // PROVISORIO
   instagram: "kaiser3d.impresiones",    // PROVISORIO: confirmar usuario
   tiktok: "",

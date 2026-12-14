@@ -284,6 +284,11 @@
 .gracias .g-caja { max-width: 560px; margin: 22px auto 0; background: var(--panel); border: 3px solid var(--borde); padding: 18px; text-align: left }
 .g-estado { font: 800 18px Mono, monospace; color: var(--lima); margin-top: 0 }
 .g-total { font-weight: 800; font-size: 18px }
+.gracias .g-transf { max-width: 560px; margin: 22px auto 0; background: var(--panel); border: 3px solid var(--lima); padding: 18px; text-align: left }
+.g-paso { margin: 0 0 10px; font-weight: 700 }
+.g-paso + .g-alias { margin-bottom: 16px }
+.g-alias { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+.g-alias code { font: 800 26px Mono, monospace; color: var(--lima); letter-spacing: .02em }
 
 /* pie: Mercado Libre del mismo tamaño que las redes, y firma con el logo de Studio malu */
 .kaiser .red-ml { background: #ffe600; border-color: var(--fondo); color: var(--fondo) }

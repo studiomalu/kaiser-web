@@ -178,7 +178,7 @@
 .dest-flecha::before { position: absolute; left: 50%; top: 50%; margin: -6px 0 0 -6px }
 .kaiser .resenas .resenas-grilla { margin-top: 64px }
 /* filtros más compactos: chips uno al lado del otro, panel sin scroll propio */
-.cat-layout { grid-template-columns: 290px 1fr }
+@media (min-width: 901px) { .cat-layout { grid-template-columns: 290px 1fr } }   /* en celu queda en 1 columna (ver max-width 900) */
 .panel-filtros { gap: 16px; padding: 18px }
 .f-grupo { gap: 8px }
 .f-chips { gap: 6px }

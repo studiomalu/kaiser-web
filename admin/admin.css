@@ -161,3 +161,5 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .subir-chico input{display:none}
 
 .link-boton{background:none;border:0;color:var(--lavanda);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:4px;justify-self:center}
+
+.mp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}

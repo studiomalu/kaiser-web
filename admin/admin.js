@@ -28,7 +28,7 @@ async function ir() {
   $('vista').replaceWith(vista);
   vista.innerHTML = '<p class="cargando">Cargando…</p>';
   try {
-    const m = await import(`./tabs/${tab}.js`);
+    const m = await import(`./tabs/${tab}.js?v=mp1`);
     await m.render(vista);
   } catch (e) {
     console.error(e);

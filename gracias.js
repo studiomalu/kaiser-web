@@ -27,6 +27,13 @@ async function mostrar() {
   const r = await fetch(`${D.cfg.url}/rest/v1/rpc/ver_pedido`, { method: "POST", headers: { apikey: D.cfg.anon, "content-type": "application/json" },
     body: JSON.stringify({ p_numero: numero, p_tel: guardado.tel }) }).catch(() => null);
   const p = r && r.ok ? await r.json() : null; if (!p) return;
+  // Volvió de Mercado Pago y todavía figura sin pagar: se le pregunta a Mercado Pago (hasta 3 veces, el pago puede tardar unos segundos).
+  for (let i = 0; i < 3 && !textoWa && p.estado === "pendiente_pago"; i++) {
+    if (i) await new Promise((ok) => setTimeout(ok, 4000));
+    const v = await fetch(`${D.cfg.url}/functions/v1/tienda/verificar`, { method: "POST", headers: { apikey: D.cfg.anon, "content-type": "application/json" },
+      body: JSON.stringify({ numero, telefono: guardado.tel }) }).then((x) => x.ok ? x.json() : null).catch(() => null);
+    if (v && v.estado) p.estado = v.estado;
+  }
   const caja = $("#g-caja"); caja.hidden = false;
   caja.append(el("p", "g-estado", ESTADOS[p.estado] || p.estado));
   (p.items || []).forEach((i) => caja.append(el("p", null, `${i.cantidad} x ${i.nombre} ${[i.opcion, i.color].filter(Boolean).join(" · ")} — ${plata(i.precio * i.cantidad)}`)));
